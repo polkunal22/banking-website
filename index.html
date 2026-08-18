@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NextGen Bank online banking dashboard">
+  <title>NextGen Bank| Online Banking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <main id="authScreen" class="auth-screen">
+    <section class="auth-brand" aria-label="NextGen Bank introduction">
+      <div class="brand brand-light"><span class="brand-mark">N</span><span>nextgen</span></div>
+      <div class="auth-copy">
+        <span class="eyebrow">BANKING, BEAUTIFULLY SIMPLE</span>
+        <h1>Your money.<br><em>Moving forward.</em></h1>
+        <p>Secure, thoughtful banking built to help you make confident financial decisions.</p>
+      </div>
+      <div class="trust-row">
+        <div><strong>256-bit</strong><span>Encryption</span></div>
+        <div><strong>24/7</strong><span>Fraud monitoring</span></div>
+        <div><strong>₹5L</strong><span>DICGC insured</span></div>
+      </div>
+      <div class="orb orb-one"></div><div class="orb orb-two"></div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="mobile-brand brand"><span class="brand-mark">N</span><span>nextgen</span></div>
+      <form id="loginForm" class="auth-form">
+        <div class="form-heading"><span class="eyebrow">WELCOME BACK</span><h2>Sign in to your account</h2><p>Enter your details to continue securely.</p></div>
+        <label for="loginUser">Username or account number</label>
+        <div class="input-wrap"><span class="field-icon">◎</span><input id="loginUser" name="username" type="text" placeholder="Enter username" value="arjun.mehta" required></div>
+        <div class="label-row"><label for="loginPassword">Password</label><button class="text-button" type="button" data-toast="A password reset link has been sent.">Forgot password?</button></div>
+        <div class="input-wrap"><span class="field-icon">⌑</span><input id="loginPassword" name="password" type="password" placeholder="Enter password" value="nextgen" required><button class="eye-button" type="button" aria-label="Show password" data-toggle-password="loginPassword">◉</button></div>
+        <label class="check-row"><input type="checkbox" checked><span>Remember me on this device</span></label>
+        <button class="primary-button full" type="submit">Sign in <span>→</span></button>
+        <p class="switch-copy">New to NextGen? <button class="text-button" type="button" data-auth="register">Create an account</button></p>
+        <div class="secure-note">◆ &nbsp; Your connection is secure and encrypted</div>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <div class="form-heading"><span class="eyebrow">JOIN NEXTGEN</span><h2>Create your account</h2><p>Start your banking journey in a few steps.</p></div>
+        <div class="form-grid compact">
+          <div><label for="fullName">Full name</label><input id="fullName" required placeholder="Your full name"></div>
+          <div><label for="dob">Date of birth</label><input id="dob" type="date" required></div>
+          <div><label for="mobile">Mobile number</label><input id="mobile" type="tel" required placeholder="+91 98765 43210"></div>
+          <div><label for="email">Email ID</label><input id="email" type="email" required placeholder="you@email.com"></div>
+          <div class="span-2"><label for="address">Address</label><input id="address" required placeholder="Street, city, state"></div>
+          <div><label for="accountType">Account type</label><select id="accountType"><option>Savings</option><option>Current</option><option>Salary</option></select></div>
+          <div><label for="newUsername">Username</label><input id="newUsername" required placeholder="Choose username"></div>
+          <div><label for="newPassword">Password</label><input id="newPassword" type="password" required placeholder="Minimum 8 characters"></div>
+          <div><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" required placeholder="Repeat password"></div>
+        </div>
+        <button class="primary-button full" type="submit">Create account <span>→</span></button>
+        <p class="switch-copy">Already have an account? <button class="text-button" type="button" data-auth="login">Sign in</button></p>
+      </form>
+    </section>
+  </main>
+
+  <div id="appScreen" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">N</span><span>nextgen</span></div>
+      <nav aria-label="Main navigation">
+        <p class="nav-label">OVERVIEW</p>
+        <button class="nav-item active" data-page="dashboard"><span>⌂</span>Dashboard</button>
+        <button class="nav-item" data-page="account"><span>▣</span>My account</button>
+        <p class="nav-label">BANKING</p>
+        <button class="nav-item" data-page="transfer"><span>⇄</span>Transfer money</button>
+        <button class="nav-item" data-page="transactions"><span>↻</span>Transactions</button>
+        <p class="nav-label">ACCOUNT</p>
+        <button class="nav-item" data-page="profile"><span>♙</span>Profile</button>
+        <button class="nav-item" data-page="settings"><span>⚙</span>Settings</button>
+      </nav>
+      <div class="support-card"><span>?</span><strong>Need some help?</strong><p>Our support team is here 24/7.</p><button data-toast="Opening secure support chat…">Contact support</button></div>
+      <button class="logout-button" id="logoutButton"><span>↪</span> Log out</button>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+        <div class="top-search"><span>⌕</span><input id="globalSearch" aria-label="Search" placeholder="Search transactions, services..."><kbd>⌘ K</kbd></div>
+        <div class="top-actions"><button class="icon-button" aria-label="Notifications" data-toast="You're all caught up!">♢<i></i></button><div class="avatar">AM</div><div class="user-mini"><strong>Arjun Mehta</strong><span>Personal account</span></div><button class="chevron" data-page="profile">⌄</button></div>
+      </header>
+
+      <main class="content">
+        <section class="page active" id="dashboardPage">
+          <div class="page-title"><div><p class="date-line" id="currentDate"></p><h1>Good morning, Arjun <span>👋</span></h1><p>Here’s what’s happening with your money today.</p></div><button class="outline-button" data-page="transactions">Download statement <span>↓</span></button></div>
+          <div class="dashboard-grid">
+            <article class="balance-card">
+              <div class="balance-head"><div><span class="light-label">TOTAL BALANCE</span><h2 id="balanceDisplay">₹1,24,850<span>.60</span></h2><p><b>↑ 8.4%</b> from last month</p></div><div class="visa-mark">VISA</div></div>
+              <div class="card-details"><div><span>ACCOUNT NUMBER</span><strong>•••• &nbsp; •••• &nbsp; 4821</strong></div><div><span>ACCOUNT TYPE</span><strong>Premium Savings</strong></div></div>
+              <div class="card-art"></div>
+            </article>
+            <article class="card spending-card"><div class="card-header"><div><span class="section-kicker">MONTHLY SPENDING</span><h3>₹32,480</h3></div><select aria-label="Spending period"><option>This month</option><option>Last month</option></select></div><div class="spending-chart"><div class="donut"><span>64%<small>of budget</small></span></div><div class="legend"><p><i class="dot coral"></i><span>Shopping</span><b>₹12,200</b></p><p><i class="dot blue"></i><span>Bills</span><b>₹8,750</b></p><p><i class="dot gold"></i><span>Food</span><b>₹6,330</b></p><p><i class="dot pale"></i><span>Others</span><b>₹5,200</b></p></div></div></article>
+          </div>
+          <section class="quick-section"><div class="section-title"><div><span class="section-kicker">QUICK ACTIONS</span><h2>What would you like to do?</h2></div></div><div class="quick-grid">
+            <button class="quick-card" data-page="transfer"><span class="quick-icon coral-bg">↗</span><div><strong>Transfer money</strong><small>Send to any bank account</small></div><b>›</b></button>
+            <button class="quick-card" data-action="deposit"><span class="quick-icon blue-bg">↓</span><div><strong>Deposit</strong><small>Add money to your account</small></div><b>›</b></button>
+            <button class="quick-card" data-action="withdraw"><span class="quick-icon gold-bg">↑</span><div><strong>Withdraw</strong><small>Find an ATM near you</small></div><b>›</b></button>
+            <button class="quick-card" data-page="transactions"><span class="quick-icon green-bg">↻</span><div><strong>Transaction history</strong><small>View all your activity</small></div><b>›</b></button>
+          </div></section>
+          <section class="card transaction-card"><div class="card-header"><div><span class="section-kicker">RECENT ACTIVITY</span><h2>Recent transactions</h2></div><button class="text-button" data-page="transactions">View all transactions →</button></div><div id="recentTransactions"></div></section>
+        </section>
+
+        <section class="page" id="accountPage"><div class="page-title"><div><span class="section-kicker">YOUR FINANCES</span><h1>Account details</h1><p>Everything connected to your primary account.</p></div></div><div class="details-layout"><article class="account-visual"><div class="brand brand-light"><span class="brand-mark">N</span><span>northstar</span></div><p>PREMIUM SAVINGS</p><h2>₹1,24,850.60</h2><span>Arjun Mehta</span><strong>•••• 4821</strong></article><article class="card details-card"><h2>Primary account</h2><dl><div><dt>Account holder name</dt><dd>Arjun Mehta</dd></div><div><dt>Account number</dt><dd>7842 0193 4821</dd></div><div><dt>Account type</dt><dd>Premium Savings</dd></div><div><dt>Branch name</dt><dd>Bandra West, Mumbai</dd></div><div><dt>IFSC code</dt><dd>NOST0001842</dd></div><div><dt>Registered mobile</dt><dd>+91 98765 43210</dd></div><div><dt>Email address</dt><dd>arjun.mehta@example.com</dd></div></dl></article></div></section>
+
+        <section class="page" id="transferPage"><div class="page-title"><div><span class="section-kicker">PAYMENTS</span><h1>Transfer money</h1><p>Send funds securely to any Indian bank account.</p></div></div><div class="form-layout"><form id="transferForm" class="card banking-form"><div class="form-section-title"><span>1</span><div><h2>Beneficiary details</h2><p>Enter the recipient’s bank information.</p></div></div><div class="form-grid"><div class="span-2"><label for="beneficiary">Beneficiary name</label><input id="beneficiary" required placeholder="Enter full name"></div><div><label for="beneficiaryAccount">Account number</label><input id="beneficiaryAccount" required inputmode="numeric" placeholder="Enter account number"></div><div><label for="confirmAccount">Confirm account number</label><input id="confirmAccount" required inputmode="numeric" placeholder="Re-enter account number"></div><div><label for="ifsc">IFSC code</label><input id="ifsc" required placeholder="e.g. HDFC0001234"></div><div><label for="transferType">Transfer type</label><select id="transferType"><option>IMPS — Instant</option><option>NEFT</option><option>RTGS</option></select></div></div><div class="form-section-title second"><span>2</span><div><h2>Transfer amount</h2><p>Enter the amount you want to send.</p></div></div><label for="amount">Amount</label><div class="amount-input"><span>₹</span><input id="amount" type="number" min="1" max="124850" step="0.01" required placeholder="0.00"></div><p class="available">Available balance: <strong id="availableTransferBalance">₹1,24,850.60</strong></p><div class="button-row"><button class="secondary-button" type="reset">Cancel</button><button class="primary-button" type="submit">Transfer securely →</button></div></form><aside class="card transfer-aside"><span class="shield">✓</span><h3>Your transfer is protected</h3><p>Every payment is secured with bank-grade encryption and real-time fraud monitoring.</p><hr><small>DAILY TRANSFER LIMIT</small><strong>₹5,00,000</strong><small>USED TODAY</small><strong>₹0</strong></aside></div></section>
+
+        <section class="page" id="transactionsPage"><div class="page-title"><div><span class="section-kicker">ACTIVITY</span><h1>Transaction history</h1><p>Track every credit and debit in one place.</p></div><button class="outline-button" id="downloadCsv">Export CSV <span>↓</span></button></div><div class="summary-grid"><article class="summary-card"><span>↑</span><div><small>TOTAL INCOME</small><strong>₹25,000</strong></div></article><article class="summary-card"><span>↓</span><div><small>TOTAL SPENT</small><strong>₹3,700</strong></div></article><article class="summary-card"><span>◎</span><div><small>NET CHANGE</small><strong class="positive">+₹21,300</strong></div></article></div><section class="card table-card"><div class="table-tools"><div class="table-search"><span>⌕</span><input id="transactionSearch" placeholder="Search transactions..."></div><select id="transactionFilter" aria-label="Filter transactions"><option value="all">All transactions</option><option value="Credit">Credits only</option><option value="Debit">Debits only</option></select></div><div class="table-scroll"><table><thead><tr><th>Date</th><th>Description</th><th>Transaction type</th><th>Amount</th><th>Status</th></tr></thead><tbody id="transactionTable"></tbody></table></div></section></section>
+
+        <section class="page" id="profilePage"><div class="page-title"><div><span class="section-kicker">PERSONAL DETAILS</span><h1>Your profile</h1><p>Manage your personal information and preferences.</p></div></div><div class="profile-layout"><aside class="card profile-summary"><div class="large-avatar">AM</div><h2>Arjun Mehta</h2><p>Customer since 2019</p><span>✓ KYC verified</span></aside><form id="profileForm" class="card banking-form"><div class="card-header"><div><h2>Profile information</h2><p>Keep your details accurate and up to date.</p></div><button id="editProfile" class="outline-button" type="button">Edit profile</button></div><div class="form-grid"><div><label for="profileName">Full name</label><input id="profileName" value="Arjun Mehta" disabled></div><div><label for="profileEmail">Email</label><input id="profileEmail" type="email" value="arjun.mehta@example.com" disabled></div><div><label for="profileMobile">Mobile number</label><input id="profileMobile" value="+91 98765 43210" disabled></div><div class="span-2"><label for="profileAddress">Address</label><input id="profileAddress" value="24 Linking Road, Bandra West, Mumbai 400050" disabled></div></div><button id="saveProfile" class="primary-button hidden" type="submit">Save changes</button></form></div></section>
+
+        <section class="page" id="settingsPage"><div class="page-title"><div><span class="section-kicker">PREFERENCES</span><h1>Settings</h1><p>Control security and notification preferences.</p></div></div><div class="card settings-card"><h2>Notifications</h2><label class="setting-row"><span><strong>Transaction alerts</strong><small>Get notified about every account transaction.</small></span><input type="checkbox" checked></label><label class="setting-row"><span><strong>Monthly statements</strong><small>Receive a monthly summary by email.</small></span><input type="checkbox" checked></label><label class="setting-row"><span><strong>Marketing updates</strong><small>Hear about new features and offers.</small></span><input type="checkbox"></label></div></section>
+      </main>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
